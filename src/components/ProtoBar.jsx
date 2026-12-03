@@ -16,7 +16,7 @@ export default function ProtoBar() {
   const navigate = useNavigate();
   return (
     <div className="protobar">
-      <span className="tag">Prototype</span>
+    
       <nav>
         {SCREENS.map(([path, label]) => (
           <button
