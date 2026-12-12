@@ -7,11 +7,19 @@ const KEY = 'kavi_bookings';
 
 /*
   Booking statuses:
+<<<<<<< HEAD
    pending   = advance kudukkala
    confirmed = advance paid (agent assign aagalam)
    completed = trip mudinjathu
    cancelled
   DEMO ONLY: backend ready aana GET/POST /api/bookings la irundhu replace pannunga.
+=======
+   pending   = advance not paid yet
+   confirmed = advance paid (agent can be assigned)
+   completed = trip finished
+   cancelled
+  DEMO ONLY: once the backend is ready, replace this with GET/POST /api/bookings.
+>>>>>>> e80cfb2 (Frontend is Updated)
 */
 const SEED = [
   { id: 'KAVI-20481', customerPhone: '9876543210', customerName: 'Meena S.', agentPhone: '9876500001', from: 'Tirunelveli', to: 'Kanyakumari', dist: 312, vehicle: 'Van', date: '2026-12-18', time: '06:30', total: 12480, advance: 2500, advancePaid: true, status: 'confirmed' },
@@ -52,7 +60,11 @@ export function TripsProvider({ children }) {
     return booking;
   };
 
+<<<<<<< HEAD
   // TODO: Razorpay verify success ku apram intha function ah call pannunga
+=======
+  // TODO: call this function after Razorpay verification succeeds
+>>>>>>> e80cfb2 (Frontend is Updated)
   const payAdvance = (id) => patch(id, { advancePaid: true, status: 'confirmed' });
   const assignAgent = (id, agentPhone) => patch(id, { agentPhone: agentPhone || null });
   const complete = (id) => patch(id, { status: 'completed' });

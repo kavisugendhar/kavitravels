@@ -8,7 +8,11 @@ import { fmtINR, fmtDate, bookingBadge, isUpcoming, collected, VEHICLE_ICO } fro
 const TABS = [['overview', 'Overview'], ['bookings', 'All bookings'], ['agents', 'Agents'], ['customers', 'Customers']];
 const VSTATUS = { approved: 'confirmed', pending: 'pending', rejected: 'cancelled' };
 
+<<<<<<< HEAD
 // Admin - ellam: ella bookings, agents (approve/reject + assign), customers, revenue
+=======
+// Admin - everything: all bookings, agents (approve/reject + assign), customers, revenue
+>>>>>>> e80cfb2 (Frontend is Updated)
 export default function AdminDashboard() {
   const { users, setVehicleStatus } = useAuth();
   const { bookings, assignAgent, complete, cancel } = useTrips();

@@ -11,10 +11,15 @@
   "dependencies": {
     "bootstrap": "^5.3.3",
 <<<<<<< HEAD
+<<<<<<< HEAD
     "dotenv": "^18.0.10",
     "env": "^0.0.2",
 =======
 >>>>>>> 52f45f789734da59c340df872b08657f12c04121
+=======
+    "dotenv": "^18.0.10",
+    "env": "^0.0.2",
+>>>>>>> e80cfb2 (Frontend is Updated)
     "react": "^18.3.1",
     "react-bootstrap": "^2.10.4",
     "react-dom": "^18.3.1",

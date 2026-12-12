@@ -1,6 +1,9 @@
 import { useState } from 'react';
 import { Container, Button, Form } from 'react-bootstrap';
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> e80cfb2 (Frontend is Updated)
 import { useNavigate, useLocation, Navigate } from 'react-router-dom';
 import SiteHeader from '../components/SiteHeader.jsx';
 import Field from '../components/Field.jsx';
@@ -11,7 +14,11 @@ const SIGNUP_ROLES = [
   { key: ROLES.AGENT, ico: '🧑‍✈️', name: 'Agent', label: 'Drive & earn' },
 ];
 
+<<<<<<< HEAD
 // login ku apram "from" page ku povom - aana antha role ku allowed na mattum
+=======
+// After login, go back to the "from" page - but only if this role is allowed there
+>>>>>>> e80cfb2 (Frontend is Updated)
 const FROM_ROLE = { '/booking': ROLES.CUSTOMER, '/register-vehicle': ROLES.AGENT };
 
 const DEMO = [
@@ -40,7 +47,11 @@ export default function Account() {
   // Already logged in -> own dashboard
   if (user) return <Navigate to={homePathFor(user)} replace />;
 
+<<<<<<< HEAD
   // TODO: backend ready aana inga axios.post('/api/auth/login', login) panunga
+=======
+  // TODO: once the backend is ready, call axios.post('/api/auth/login', login) here
+>>>>>>> e80cfb2 (Frontend is Updated)
   const handleLogin = () => {
     setError('');
     if (!/^[0-9]{10}$/.test(login.phone) || !login.pass) {
@@ -52,7 +63,11 @@ export default function Account() {
     goAfterAuth(res.user);
   };
 
+<<<<<<< HEAD
   // TODO: backend ready aana inga axios.post('/api/auth/register', reg) panunga
+=======
+  // TODO: once the backend is ready, call axios.post('/api/auth/register', reg) here
+>>>>>>> e80cfb2 (Frontend is Updated)
   const handleRegister = () => {
     setError('');
     if (!reg.name.trim() || !/^[0-9]{10}$/.test(reg.phone) || reg.pass.length < 6) {
@@ -66,6 +81,7 @@ export default function Account() {
   };
 
   const onKey = (fn) => (e) => { if (e.key === 'Enter') fn(); };
+<<<<<<< HEAD
 =======
 import { useNavigate } from 'react-router-dom';
 import SiteHeader from '../components/SiteHeader.jsx';
@@ -80,6 +96,8 @@ export default function Account() {
   // TODO: backend ready aana inga axios.post('/api/auth/login', login) panunga
   const goDash = () => navigate('/customer');
 >>>>>>> 52f45f789734da59c340df872b08657f12c04121
+=======
+>>>>>>> e80cfb2 (Frontend is Updated)
 
   return (
     <section className="screen">
@@ -91,6 +109,9 @@ export default function Account() {
             <div className="road"></div>
             <div className="content">
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> e80cfb2 (Frontend is Updated)
               <span className="eyebrow" style={{ color: 'var(--marigold)' }}>
                 {tab === 'register' && isAgent ? 'Agent account' : 'Customer account'}
               </span>
@@ -105,11 +126,14 @@ export default function Account() {
                   <p>Save your details once, then book cars, vans and autos in a couple of taps — and always know where a booking stands.</p>
                 </>
               )}
+<<<<<<< HEAD
 =======
               <span className="eyebrow" style={{ color: 'var(--marigold)' }}>Customer account</span>
               <h2>One account.<br />Every trip you book.</h2>
               <p>Save your details once, then book cars, vans and autos in a couple of taps — and always know where a booking stands.</p>
 >>>>>>> 52f45f789734da59c340df872b08657f12c04121
+=======
+>>>>>>> e80cfb2 (Frontend is Updated)
             </div>
             <div className="account-quote">“Booked our Kanyakumari trip in five minutes, advance paid, done.” — S. Meena, Tirunelveli</div>
           </div>
@@ -117,6 +141,9 @@ export default function Account() {
           <div className="account-form">
             <div className="tabbar">
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> e80cfb2 (Frontend is Updated)
               <button className={tab === 'login' ? 'active' : ''} onClick={() => { setTab('login'); setError(''); }}>Log in</button>
               <button className={tab === 'register' ? 'active' : ''} onClick={() => { setTab('register'); setError(''); }}>Register</button>
             </div>
@@ -126,17 +153,23 @@ export default function Account() {
             )}
             {error && <div className="alert alert-danger py-2" role="alert" style={{ fontSize: 13 }}>{error}</div>}
 
+<<<<<<< HEAD
 =======
               <button className={tab === 'login' ? 'active' : ''} onClick={() => setTab('login')}>Log in</button>
               <button className={tab === 'register' ? 'active' : ''} onClick={() => setTab('register')}>Register</button>
             </div>
 
 >>>>>>> 52f45f789734da59c340df872b08657f12c04121
+=======
+>>>>>>> e80cfb2 (Frontend is Updated)
             {tab === 'login' ? (
               <div>
                 <Field id="li-phone" label="Mobile number">
                   <Form.Control id="li-phone" type="tel" placeholder="98xxxxxxxx" value={login.phone}
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> e80cfb2 (Frontend is Updated)
                     onChange={(e) => setLogin({ ...login, phone: e.target.value })} onKeyDown={onKey(handleLogin)} />
                 </Field>
                 <Field id="li-pass" label="Password">
@@ -149,7 +182,11 @@ export default function Account() {
                   <a href="#" className="link-accent" onClick={(e) => { e.preventDefault(); setTab('register'); setError(''); }}>Create an account</a>
                 </p>
 
+<<<<<<< HEAD
                 {/* DEMO ONLY - production la intha block ah remove pannunga */}
+=======
+                {/* DEMO ONLY - remove this block in production */}
+>>>>>>> e80cfb2 (Frontend is Updated)
                 <div className="demo-box">
                   <b>Demo logins (click to fill)</b>
                   {DEMO.map(([role, phone, pass]) => (
@@ -175,6 +212,7 @@ export default function Account() {
                   </div>
                 </div>
 
+<<<<<<< HEAD
 =======
                     onChange={(e) => setLogin({ ...login, phone: e.target.value })} />
                 </Field>
@@ -191,6 +229,8 @@ export default function Account() {
             ) : (
               <div>
 >>>>>>> 52f45f789734da59c340df872b08657f12c04121
+=======
+>>>>>>> e80cfb2 (Frontend is Updated)
                 <Field id="re-name" label="Full name">
                   <Form.Control id="re-name" type="text" placeholder="Your name" value={reg.name}
                     onChange={(e) => setReg({ ...reg, name: e.target.value })} />
@@ -208,6 +248,9 @@ export default function Account() {
                 <Field id="re-pass" label="Create password">
                   <Form.Control id="re-pass" type="password" placeholder="••••••••" value={reg.pass}
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> e80cfb2 (Frontend is Updated)
                     onChange={(e) => setReg({ ...reg, pass: e.target.value })} onKeyDown={onKey(handleRegister)} />
                 </Field>
                 <Button variant="kv-primary" className="w-100" onClick={handleRegister}>
@@ -219,6 +262,7 @@ export default function Account() {
                 <p className="form-note">
                   Already registered?{' '}
                   <a href="#" className="link-accent" onClick={(e) => { e.preventDefault(); setTab('login'); setError(''); }}>Log in instead</a>
+<<<<<<< HEAD
 =======
                     onChange={(e) => setReg({ ...reg, pass: e.target.value })} />
                 </Field>
@@ -227,6 +271,8 @@ export default function Account() {
                   Already registered?{' '}
                   <a href="#" className="link-accent" onClick={(e) => { e.preventDefault(); setTab('login'); }}>Log in instead</a>
 >>>>>>> 52f45f789734da59c340df872b08657f12c04121
+=======
+>>>>>>> e80cfb2 (Frontend is Updated)
                 </p>
               </div>
             )}

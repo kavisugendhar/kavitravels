@@ -9,9 +9,15 @@ const USERS_KEY = 'kavi_users';
 const SESSION_KEY = 'kavi_session'; // logged-in phone number
 
 /*
+<<<<<<< HEAD
   DEMO ONLY: backend illama frontend mattum run aagurathunaala users browser localStorage la irukku.
   Backend ready aana: users DB la, password bcrypt hash, login -> JWT token. Appo indha file la
   register/login/logout mattum axios calls ah maathunga.
+=======
+  DEMO ONLY: since only the frontend runs (no backend), users are stored in browser localStorage.
+  Once the backend is ready: users go in the DB, passwords are bcrypt-hashed, login returns a JWT.
+  Then only register/login/logout in this file need to be switched to axios calls.
+>>>>>>> e80cfb2 (Frontend is Updated)
 */
 const hashPass = (s) => {
   let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
@@ -25,7 +31,11 @@ const hashPass = (s) => {
   return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16);
 };
 
+<<<<<<< HEAD
 // Demo accounts (first run la auto-create aagum)
+=======
+// Demo accounts (auto-created on first run)
+>>>>>>> e80cfb2 (Frontend is Updated)
 const SEED_USERS = [
   { name: 'KAVI Admin', phone: '9000000000', city: 'Tirunelveli', role: ROLES.ADMIN, pass: 'admin123' },
   { name: 'Meena S.', phone: '9876543210', city: 'Tirunelveli', role: ROLES.CUSTOMER, pass: 'customer123' },
@@ -52,7 +62,11 @@ const loadSession = () => {
   try { return localStorage.getItem(SESSION_KEY); } catch { return null; }
 };
 
+<<<<<<< HEAD
 // Role -> enga poganum
+=======
+// Role -> where to send the user
+>>>>>>> e80cfb2 (Frontend is Updated)
 export const homePathFor = (user) => {
   if (!user) return '/account';
   if (user.role === ROLES.ADMIN) return '/admin';
@@ -76,7 +90,11 @@ export function AuthProvider({ children }) {
     } catch { /* ignore */ }
   };
 
+<<<<<<< HEAD
   // current user always users list la irundhu - admin approve pannina udane refresh aagum
+=======
+  // current user is always derived from the users list - so an admin approval refreshes it immediately
+>>>>>>> e80cfb2 (Frontend is Updated)
   const user = useMemo(() => users.find((u) => u.phone === phone) || null, [users, phone]);
 
   const register = ({ role, name, phone: ph, city, pass }) => {
@@ -104,7 +122,11 @@ export function AuthProvider({ children }) {
 
   const logout = () => persistSession(null);
 
+<<<<<<< HEAD
   // Agent vehicle submit -> admin review varaikum 'pending'
+=======
+  // Agent vehicle submit -> stays 'pending' until admin review
+>>>>>>> e80cfb2 (Frontend is Updated)
   const saveVehicle = (vehicle) => {
     if (!user) return;
     persistUsers(users.map((u) => (u.phone === user.phone ? { ...u, vehicle: { ...vehicle, status: 'pending' } } : u)));

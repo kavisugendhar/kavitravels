@@ -5,11 +5,16 @@ import Footer from '../components/Footer.jsx';
 import Field from '../components/Field.jsx';
 import { REGISTER_TYPES } from '../data/vehicles.js';
 <<<<<<< HEAD
+<<<<<<< HEAD
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 =======
 import { useNavigate } from 'react-router-dom';
 >>>>>>> 52f45f789734da59c340df872b08657f12c04121
+=======
+import { useNavigate, useLocation } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext.jsx';
+>>>>>>> e80cfb2 (Frontend is Updated)
 
 const FEATURES = ['Phone charging', 'Music system', 'Push-back seats', 'GPS tracker', 'First-aid kit', 'Roof carrier'];
 const DOC_KEYS = ['rc', 'ins', 'permit', 'dlicfile'];
@@ -27,12 +32,19 @@ const INITIAL = {
 export default function RegisterVehicle() {
   const navigate = useNavigate();
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> e80cfb2 (Frontend is Updated)
   const location = useLocation();
   const { user, saveVehicle } = useAuth();
   const isAgent = user?.role === 'Agent';
   const fromSignup = Boolean(location.state?.fromSignup);
 
+<<<<<<< HEAD
   // Agent signup details inga prefill aagum (name, phone, town + "I drive my own vehicle")
+=======
+  // Agent signup details are prefilled here (name, phone, town + "I drive my own vehicle")
+>>>>>>> e80cfb2 (Frontend is Updated)
   const prefilled = () => ({
     ...INITIAL,
     name: user?.name || '',
@@ -43,9 +55,12 @@ export default function RegisterVehicle() {
   });
 
   const [f, setF] = useState(prefilled);
+<<<<<<< HEAD
 =======
   const [f, setF] = useState(INITIAL);
 >>>>>>> 52f45f789734da59c340df872b08657f12c04121
+=======
+>>>>>>> e80cfb2 (Frontend is Updated)
   const [files, setFiles] = useState({});
   const [submitted, setSubmitted] = useState(false);
 
@@ -76,11 +91,18 @@ export default function RegisterVehicle() {
 
   const docsDone = DOC_KEYS.filter((k) => files[k] && files[k].length).length;
 
+<<<<<<< HEAD
   // Form onSubmit browser validation pass aana mattum run aagum (required fields)
   const submit = (e) => {
     e.preventDefault();
 <<<<<<< HEAD
     // TODO: backend ready aana FormData + axios.post('/kavi/routes/vehicle', formData)
+=======
+  // Form onSubmit runs only after browser validation passes (required fields)
+  const submit = (e) => {
+    e.preventDefault();
+    // TODO: once the backend is ready, send FormData with axios.post('/kavi/routes/vehicle', formData)
+>>>>>>> e80cfb2 (Frontend is Updated)
     if (isAgent) {
       saveVehicle({
         type: f.type,
@@ -90,19 +112,26 @@ export default function RegisterVehicle() {
         rate: f.rate,
       });
     }
+<<<<<<< HEAD
 =======
     // TODO: backend ready aana FormData + axios.post('/api/vehicles', formData)
 >>>>>>> 52f45f789734da59c340df872b08657f12c04121
+=======
+>>>>>>> e80cfb2 (Frontend is Updated)
     setSubmitted(true);
     window.scrollTo({ top: 0, behavior: 'instant' });
   };
 
   const reset = () => {
 <<<<<<< HEAD
+<<<<<<< HEAD
     setF(prefilled());
 =======
     setF(INITIAL);
 >>>>>>> 52f45f789734da59c340df872b08657f12c04121
+=======
+    setF(prefilled());
+>>>>>>> e80cfb2 (Frontend is Updated)
     setFiles({});
     setSubmitted(false);
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -115,6 +144,9 @@ export default function RegisterVehicle() {
 
         <div className="page-head">
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> e80cfb2 (Frontend is Updated)
           {isAgent && !submitted && (
             <span className="eyebrow">
               {fromSignup ? 'Step 2 of 2 · ' : ''}Agent setup
@@ -126,10 +158,13 @@ export default function RegisterVehicle() {
               ? `Welcome${user?.name ? ', ' + user.name : ''}! Add your vehicle and documents to start receiving trips. Our team will review them and call you.`
               : 'List your car, van or auto with KAVI Travels. Fill in the details below and our team will review your vehicle and documents.'}
           </p>
+<<<<<<< HEAD
 =======
           <h1>Register your vehicle</h1>
           <p>List your car, van or auto with KAVI Travels. Fill in the details below and our team will review your vehicle and documents.</p>
 >>>>>>> 52f45f789734da59c340df872b08657f12c04121
+=======
+>>>>>>> e80cfb2 (Frontend is Updated)
         </div>
 
         {!submitted ? (
@@ -348,14 +383,20 @@ export default function RegisterVehicle() {
             <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
               <Button variant="kv-ghost" onClick={reset}>Register another vehicle</Button>
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> e80cfb2 (Frontend is Updated)
               {isAgent ? (
                 <Button variant="kv-primary" onClick={() => navigate('/agent')}>Go to agent dashboard →</Button>
               ) : (
                 <Button variant="kv-primary" onClick={() => navigate('/')}>Back to home</Button>
               )}
+<<<<<<< HEAD
 =======
               <Button variant="kv-primary" onClick={() => navigate('/')}>Back to home</Button>
 >>>>>>> 52f45f789734da59c340df872b08657f12c04121
+=======
+>>>>>>> e80cfb2 (Frontend is Updated)
             </div>
           </div>
         )}

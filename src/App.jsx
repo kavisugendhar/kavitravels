@@ -1,11 +1,16 @@
 import { Routes, Route } from 'react-router-dom';
 <<<<<<< HEAD
+<<<<<<< HEAD
 import ScrollToTop from './components/ScrollToTop.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
 =======
 import ProtoBar from './components/ProtoBar.jsx';
 import ScrollToTop from './components/ScrollToTop.jsx';
 >>>>>>> 52f45f789734da59c340df872b08657f12c04121
+=======
+import ScrollToTop from './components/ScrollToTop.jsx';
+import ProtectedRoute from './components/ProtectedRoute.jsx';
+>>>>>>> e80cfb2 (Frontend is Updated)
 import Home from './pages/Home.jsx';
 import Account from './pages/Account.jsx';
 import Vehicles from './pages/Vehicles.jsx';
@@ -15,17 +20,26 @@ import Receipt from './pages/Receipt.jsx';
 import CustomerDashboard from './pages/CustomerDashboard.jsx';
 import AgentDashboard from './pages/AgentDashboard.jsx';
 <<<<<<< HEAD
+<<<<<<< HEAD
 import AdminDashboard from './pages/AdminDashboard.jsx';
 import PayButton from './components/PayButton.jsx';
 import { ROLES } from './context/AuthContext.jsx';
 =======
 >>>>>>> 52f45f789734da59c340df872b08657f12c04121
+=======
+import AdminDashboard from './pages/AdminDashboard.jsx';
+import PayButton from './components/PayButton.jsx';
+import { ROLES } from './context/AuthContext.jsx';
+>>>>>>> e80cfb2 (Frontend is Updated)
 
 export default function App() {
   return (
     <>
       <ScrollToTop />
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> e80cfb2 (Frontend is Updated)
       <Routes>
         {/* Public */}
         <Route path="/" element={<Home />} />
@@ -45,6 +59,7 @@ export default function App() {
         {/* Admin only */}
         <Route path="/admin" element={<ProtectedRoute roles={[ROLES.ADMIN]}><AdminDashboard /></ProtectedRoute>} />
 
+<<<<<<< HEAD
 =======
       {/* Prototype bar - production ku poga pothu intha line ah remove pannidunga */}
       <ProtoBar />
@@ -58,6 +73,8 @@ export default function App() {
         <Route path="/customer" element={<CustomerDashboard />} />
         <Route path="/agent" element={<AgentDashboard />} />
 >>>>>>> 52f45f789734da59c340df872b08657f12c04121
+=======
+>>>>>>> e80cfb2 (Frontend is Updated)
         <Route path="*" element={<Home />} />
       </Routes>
     </>

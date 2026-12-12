@@ -6,22 +6,35 @@ import RouteLine from '../components/RouteLine.jsx';
 import { BOOKING_VEHICLES } from '../data/vehicles.js';
 import { useBooking } from '../context/BookingContext.jsx';
 <<<<<<< HEAD
+<<<<<<< HEAD
 import { useAuth } from '../context/AuthContext.jsx';
 import { useTrips } from '../context/TripsContext.jsx';
 import { useState } from 'react';
 =======
 >>>>>>> 52f45f789734da59c340df872b08657f12c04121
+=======
+import { useAuth } from '../context/AuthContext.jsx';
+import { useTrips } from '../context/TripsContext.jsx';
+import { useState } from 'react';
+>>>>>>> e80cfb2 (Frontend is Updated)
 import { fmtINR } from '../utils.js';
 
 export default function Booking() {
   const navigate = useNavigate();
   const { form, update, quote } = useBooking();
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> e80cfb2 (Frontend is Updated)
   const { user } = useAuth();
   const { addBooking, payAdvance } = useTrips();
   const [error, setError] = useState('');
 
+<<<<<<< HEAD
   // TODO: backend ready aana: POST /api/bookings -> Razorpay order -> verify -> payAdvance
+=======
+  // TODO: once the backend is ready: POST /api/bookings -> Razorpay order -> verify -> payAdvance
+>>>>>>> e80cfb2 (Frontend is Updated)
   const confirm = () => {
     setError('');
     if (!form.to.trim() || !form.date) {
@@ -34,11 +47,17 @@ export default function Booking() {
       vehicle: quote.vehicle, date: form.date, time: form.time,
       total: quote.total, advance: quote.advance,
     });
+<<<<<<< HEAD
     payAdvance(b.id); // demo: payment success nu eduthukuvom
     navigate('/receipt', { state: { id: b.id } });
   };
 =======
 >>>>>>> 52f45f789734da59c340df872b08657f12c04121
+=======
+    payAdvance(b.id); // demo: assume the payment succeeded
+    navigate('/receipt', { state: { id: b.id } });
+  };
+>>>>>>> e80cfb2 (Frontend is Updated)
 
   return (
     <section className="screen">
@@ -114,11 +133,16 @@ export default function Booking() {
               <div className="fare-total"><span>Pay now</span><span>{fmtINR(quote.advance)}</span></div>
             </div>
 <<<<<<< HEAD
+<<<<<<< HEAD
             {error && <div className="alert alert-danger py-2 mt-3 mb-0" style={{ fontSize: 13 }}>{error}</div>}
             <Button variant="kv-marigold" className="w-100" style={{ marginTop: 14 }} onClick={confirm}>
 =======
             <Button variant="kv-marigold" className="w-100" style={{ marginTop: 14 }} onClick={() => navigate('/receipt')}>
 >>>>>>> 52f45f789734da59c340df872b08657f12c04121
+=======
+            {error && <div className="alert alert-danger py-2 mt-3 mb-0" style={{ fontSize: 13 }}>{error}</div>}
+            <Button variant="kv-marigold" className="w-100" style={{ marginTop: 14 }} onClick={confirm}>
+>>>>>>> e80cfb2 (Frontend is Updated)
               Pay advance &amp; confirm booking
             </Button>
             <p className="form-note" style={{ textAlign: 'center' }}>You'll receive a confirmation and receipt immediately after payment.</p>

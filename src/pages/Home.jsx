@@ -28,6 +28,7 @@ export default function Home() {
           full
           actions={
 <<<<<<< HEAD
+<<<<<<< HEAD
             <Button variant="kv-marigold" size="sm" onClick={() => navigate('/booking')}>Book a ride</Button>
 =======
             <>
@@ -35,6 +36,9 @@ export default function Home() {
               <Button variant="kv-marigold" size="sm" onClick={() => navigate('/booking')}>Book a ride</Button>
             </>
 >>>>>>> 52f45f789734da59c340df872b08657f12c04121
+=======
+            <Button variant="kv-marigold" size="sm" onClick={() => navigate('/booking')}>Book a ride</Button>
+>>>>>>> e80cfb2 (Frontend is Updated)
           }
         />
 

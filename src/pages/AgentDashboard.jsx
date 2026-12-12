@@ -1,6 +1,9 @@
 import { useState } from 'react';
 import { Container } from 'react-bootstrap';
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> e80cfb2 (Frontend is Updated)
 import { Navigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useTrips } from '../context/TripsContext.jsx';
@@ -14,13 +17,21 @@ const VSTATUS = {
   rejected: ['Vehicle rejected', 'cancelled'],
 };
 
+<<<<<<< HEAD
 // Agent - admin ivangaluku assign panna trips mattum (agentPhone === user.phone)
+=======
+// Agent - only the trips the admin assigned to them (agentPhone === user.phone)
+>>>>>>> e80cfb2 (Frontend is Updated)
 export default function AgentDashboard() {
   const { user } = useAuth();
   const { bookings, complete } = useTrips();
   const [filter, setFilter] = useState('all');
 
+<<<<<<< HEAD
   // Vehicle register pannala na force panrom
+=======
+  // If no vehicle is registered yet, force the agent to register one
+>>>>>>> e80cfb2 (Frontend is Updated)
   if (!user.vehicle) return <Navigate to="/register-vehicle" replace />;
 
   const vs = user.vehicle.status || 'pending';
@@ -30,6 +41,7 @@ export default function AgentDashboard() {
   const done = mine.filter((b) => b.status === 'completed');
   const upcoming = mine.filter(isUpcoming);
   const earnings = done.reduce((s, b) => s + b.total, 0);
+<<<<<<< HEAD
 =======
 import SiteHeader from '../components/SiteHeader.jsx';
 import { AGENT_TRIPS } from '../data/dashboard.js';
@@ -40,6 +52,8 @@ export default function AgentDashboard() {
   const [filter, setFilter] = useState('all');
   const rows = AGENT_TRIPS.filter((t) => filter === 'all' || t.status === filter);
 >>>>>>> 52f45f789734da59c340df872b08657f12c04121
+=======
+>>>>>>> e80cfb2 (Frontend is Updated)
 
   return (
     <section className="screen">
@@ -48,6 +62,9 @@ export default function AgentDashboard() {
 
         <div className="dash-shell">
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> e80cfb2 (Frontend is Updated)
           {!approved && (
             <div className={'alert py-2 ' + (vs === 'rejected' ? 'alert-danger' : 'alert-warning')} style={{ fontSize: 13.5 }}>
               {vs === 'rejected'
@@ -66,6 +83,7 @@ export default function AgentDashboard() {
                 <div><span>Vehicle</span><b>{user.vehicle.type}</b></div>
                 <div><span>Model</span><b>{user.vehicle.model || '—'}</b></div>
                 <div><span>Reg. no.</span><b>{user.vehicle.reg}</b></div>
+<<<<<<< HEAD
 =======
           <div className="dash-top">
             <div className="profile-card">
@@ -77,11 +95,14 @@ export default function AgentDashboard() {
                 <div><span>Reg. no.</span><b>TN72 AB 1234</b></div>
                 <div><span>Rating</span><b>4.8 ★</b></div>
 >>>>>>> 52f45f789734da59c340df872b08657f12c04121
+=======
+>>>>>>> e80cfb2 (Frontend is Updated)
               </div>
             </div>
 
             <div>
               <div className="stat-row" style={{ marginBottom: 14 }}>
+<<<<<<< HEAD
 <<<<<<< HEAD
                 <div className="stat-card"><div className="label">Upcoming trips</div><div className="value">{upcoming.length}</div><div className="delta">{upcoming.length ? 'Assigned to you' : 'No trips yet'}</div></div>
                 <div className="stat-card"><div className="label">Completed trips</div><div className="value">{done.length}</div><div className="delta">All time</div></div>
@@ -91,6 +112,11 @@ export default function AgentDashboard() {
                 <div className="stat-card"><div className="label">Monthly earnings</div><div className="value" style={{ fontSize: 22 }}>₹34,200</div><div className="delta">↑ 12% vs last month</div></div>
                 <div className="stat-card"><div className="label">Completed trips</div><div className="value">8</div><div className="delta">This month</div></div>
 >>>>>>> 52f45f789734da59c340df872b08657f12c04121
+=======
+                <div className="stat-card"><div className="label">Upcoming trips</div><div className="value">{upcoming.length}</div><div className="delta">{upcoming.length ? 'Assigned to you' : 'No trips yet'}</div></div>
+                <div className="stat-card"><div className="label">Completed trips</div><div className="value">{done.length}</div><div className="delta">All time</div></div>
+                <div className="stat-card"><div className="label">Earnings</div><div className="value" style={{ fontSize: 22 }}>{fmtINR(earnings)}</div><div className="delta">From completed trips</div></div>
+>>>>>>> e80cfb2 (Frontend is Updated)
               </div>
 
               <div className="list-head">
@@ -105,6 +131,9 @@ export default function AgentDashboard() {
               <table className="manifest">
                 <thead>
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> e80cfb2 (Frontend is Updated)
                   <tr><th>Date</th><th>Customer</th><th>Route</th><th>Distance</th><th>Fare</th><th>Status</th><th></th></tr>
                 </thead>
                 <tbody>
@@ -127,6 +156,7 @@ export default function AgentDashboard() {
                       </tr>
                     );
                   })}
+<<<<<<< HEAD
 =======
                   <tr><th>Date</th><th>Customer</th><th>Route</th><th>Distance</th><th>Fare</th><th>Status</th></tr>
                 </thead>
@@ -142,6 +172,8 @@ export default function AgentDashboard() {
                     </tr>
                   ))}
 >>>>>>> 52f45f789734da59c340df872b08657f12c04121
+=======
+>>>>>>> e80cfb2 (Frontend is Updated)
                 </tbody>
               </table>
             </div>

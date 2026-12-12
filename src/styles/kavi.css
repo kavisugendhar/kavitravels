@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 /* KAVI Travels - styles. bootstrap.min.css kku APPURAM load aagum, so intha rules override pannum */
+=======
+/* KAVI Travels - styles. Loaded AFTER bootstrap.min.css, so these rules override Bootstrap */
+>>>>>>> e80cfb2 (Frontend is Updated)
 :root{
   --ink:#1B2430;
   --ink-soft:#374151;
@@ -453,6 +457,9 @@ footer.site .wrap{display:flex; justify-content:space-between; font-size:12px; c
   .info-grid{grid-template-columns:1fr;}
 }
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> e80cfb2 (Frontend is Updated)
 
 /* ---------- role-based auth / dashboards ---------- */
 .user-chip{font-size:13px; font-weight:600; color:var(--ink); display:flex; align-items:baseline; gap:6px;}
@@ -470,5 +477,8 @@ footer.site .wrap{display:flex; justify-content:space-between; font-size:12px; c
 .demo-box{margin-top:18px; padding:12px; border:1px dashed var(--line); border-radius:10px; font-size:12px; display:flex; flex-direction:column; gap:6px;}
 .demo-box button{background:transparent; border:0; text-align:left; padding:2px 0; font-family:var(--font-mono); font-size:11.5px; color:var(--ink-soft);}
 .demo-box button:hover{color:var(--marigold-deep);}
+<<<<<<< HEAD
 =======
 >>>>>>> 52f45f789734da59c340df872b08657f12c04121
+=======
+>>>>>>> e80cfb2 (Frontend is Updated)
