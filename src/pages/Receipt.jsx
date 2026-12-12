@@ -1,4 +1,5 @@
 import { Container, Button } from 'react-bootstrap';
+<<<<<<< HEAD
 import { useNavigate, useLocation, Navigate } from 'react-router-dom';
 import SiteHeader from '../components/SiteHeader.jsx';
 import RouteLine from '../components/RouteLine.jsx';
@@ -17,6 +18,17 @@ export default function Receipt() {
   const b = mine.find((x) => x.id === location.state?.id) || mine[0];
   if (!b) return <Navigate to="/booking" replace />;
   const q = { ico: VEHICLE_ICO[b.vehicle], dest: b.to, dist: b.dist, vehicle: b.vehicle, total: b.total, advance: b.advance, balance: b.total - b.advance };
+=======
+import { useNavigate } from 'react-router-dom';
+import SiteHeader from '../components/SiteHeader.jsx';
+import RouteLine from '../components/RouteLine.jsx';
+import { useBooking } from '../context/BookingContext.jsx';
+import { fmtINR } from '../utils.js';
+
+export default function Receipt() {
+  const navigate = useNavigate();
+  const { quote: q } = useBooking();
+>>>>>>> 52f45f789734da59c340df872b08657f12c04121
 
   return (
     <section className="screen">
@@ -37,9 +49,15 @@ export default function Receipt() {
               <div className="ok">✓</div>
             </div>
             <div className="ticket-body">
+<<<<<<< HEAD
               <div className="rt-top"><span className="rt-id">{b.id}</span><span className="rt-status confirmed">Confirmed</span></div>
               <div className="rt-route">
                 <div className="rt-point"><div className="city">{b.from.slice(0, 3).toUpperCase()}</div><div className="label">{b.from}</div></div>
+=======
+              <div className="rt-top"><span className="rt-id">KAVI-20481</span><span className="rt-status confirmed">Confirmed</span></div>
+              <div className="rt-route">
+                <div className="rt-point"><div className="city">TVL</div><div className="label">Tirunelveli</div></div>
+>>>>>>> 52f45f789734da59c340df872b08657f12c04121
                 <RouteLine ico={q.ico} />
                 <div className="rt-point dest">
                   <div className="city">{q.dest.slice(0, 3).toUpperCase()}</div>
@@ -50,7 +68,11 @@ export default function Receipt() {
               <div className="fare-line"><span>Total fare</span><b>{fmtINR(q.total)}</b></div>
               <div className="fare-line"><span>Advance paid</span><b style={{ color: 'var(--teal)' }}>{fmtINR(q.advance)}</b></div>
               <div className="fare-line"><span>Balance due on trip</span><b>{fmtINR(q.balance)}</b></div>
+<<<<<<< HEAD
               <div className="fare-line"><span>Departure</span><b>{fmtDate(b.date, b.time)}</b></div>
+=======
+              <div className="fare-line"><span>Departure</span><b>04 Sep · 6:30 AM</b></div>
+>>>>>>> 52f45f789734da59c340df872b08657f12c04121
             </div>
             <div className="perf"></div>
             <div className="ticket-scan">

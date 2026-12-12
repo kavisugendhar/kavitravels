@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Container, Button } from 'react-bootstrap';
 import { useNavigate } from 'react-router-dom';
 import SiteHeader from '../components/SiteHeader.jsx';
+<<<<<<< HEAD
 import { useAuth } from '../context/AuthContext.jsx';
 import { useTrips } from '../context/TripsContext.jsx';
 import { fmtINR, fmtDate, VEHICLE_ICO, bookingBadge, isUpcoming, collected, initialsOf } from '../utils.js';
@@ -20,6 +21,16 @@ export default function CustomerDashboard() {
   const upcoming = mine.filter(isUpcoming);
   const nextTrip = [...upcoming].sort((a, b) => a.date.localeCompare(b.date))[0];
   const spent = mine.reduce((s, b) => s + collected(b), 0);
+=======
+import { CUSTOMER_BOOKINGS } from '../data/dashboard.js';
+
+const TABS = [['all', 'All'], ['upcoming', 'Upcoming'], ['completed', 'Completed']];
+
+export default function CustomerDashboard() {
+  const navigate = useNavigate();
+  const [filter, setFilter] = useState('all');
+  const list = CUSTOMER_BOOKINGS.filter((b) => filter === 'all' || b.status === filter);
+>>>>>>> 52f45f789734da59c340df872b08657f12c04121
 
   return (
     <section className="screen">
@@ -29,6 +40,7 @@ export default function CustomerDashboard() {
         <div className="dash-shell">
           <div className="dash-top">
             <div className="profile-card">
+<<<<<<< HEAD
               <div className="avatar">{initialsOf(user.name)}</div>
               <h3>{user.name}</h3>
               <div className="role">Customer · Since {fmtDate(user.createdAt)}</div>
@@ -37,13 +49,30 @@ export default function CustomerDashboard() {
                 <div><span>Home town</span><b>{user.city}</b></div>
                 <div><span>Total trips</span><b>{mine.filter((b) => b.status !== 'cancelled').length}</b></div>
               </div>
+=======
+              <div className="avatar">SM</div>
+              <h3>Meena S.</h3>
+              <div className="role">Customer since Feb 2026</div>
+              <div className="meta">
+                <div><span>Mobile</span><b>98xxx 41207</b></div>
+                <div><span>Home town</span><b>Tirunelveli</b></div>
+                <div><span>Total trips</span><b>7</b></div>
+              </div>
+              <Button variant="kv-ghost" size="sm" className="w-100" style={{ marginTop: 14 }}>Edit profile</Button>
+>>>>>>> 52f45f789734da59c340df872b08657f12c04121
             </div>
 
             <div>
               <div className="stat-row" style={{ marginBottom: 14 }}>
+<<<<<<< HEAD
                 <div className="stat-card"><div className="label">Upcoming trips</div><div className="value">{upcoming.length}</div><div className="delta">{nextTrip ? `Next: ${fmtDate(nextTrip.date)}` : 'Nothing booked'}</div></div>
                 <div className="stat-card"><div className="label">Completed trips</div><div className="value">{mine.filter((b) => b.status === 'completed').length}</div><div className="delta">All time</div></div>
                 <div className="stat-card"><div className="label">Total spent</div><div className="value" style={{ fontSize: 22 }}>{fmtINR(spent)}</div><div className="delta">Across all bookings</div></div>
+=======
+                <div className="stat-card"><div className="label">Upcoming trips</div><div className="value">2</div><div className="delta">Next: 04 Sep</div></div>
+                <div className="stat-card"><div className="label">Completed trips</div><div className="value">5</div><div className="delta">Since Feb 2026</div></div>
+                <div className="stat-card"><div className="label">Total spent</div><div className="value" style={{ fontSize: 22 }}>₹48,600</div><div className="delta">Across all bookings</div></div>
+>>>>>>> 52f45f789734da59c340df872b08657f12c04121
               </div>
 
               <div className="list-head">
@@ -56,6 +85,7 @@ export default function CustomerDashboard() {
               </div>
 
               <div>
+<<<<<<< HEAD
                 {list.length === 0 && (
                   <div className="empty-box">
                     No bookings here yet.{' '}
@@ -90,6 +120,17 @@ export default function CustomerDashboard() {
                     </div>
                   );
                 })}
+=======
+                {list.map((b) => (
+                  <div className="booking-stub" key={b.meta}>
+                    <div className="stub-vehicle">{b.ico}</div>
+                    <div className="stub-route"><div className="r">{b.route}</div><div className="d">{b.meta}</div></div>
+                    <div className="stub-date">{b.date}</div>
+                    <div><span className={'kv-badge ' + b.badge}>{b.badgeText}</span></div>
+                    <div className="stub-amt">{b.paid}<span className="bal">{b.bal}</span></div>
+                  </div>
+                ))}
+>>>>>>> 52f45f789734da59c340df872b08657f12c04121
               </div>
             </div>
           </div>

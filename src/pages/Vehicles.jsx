@@ -23,7 +23,11 @@ export default function Vehicles() {
   return (
     <section className="screen">
       <Container className="wrap">
+<<<<<<< HEAD
         <SiteHeader />
+=======
+        <SiteHeader actions={<Button variant="kv-ghost" size="sm" onClick={() => navigate('/account')}>Log in</Button>} />
+>>>>>>> 52f45f789734da59c340df872b08657f12c04121
 
         <div className="page-head">
           <h1>Book your vehicle</h1>

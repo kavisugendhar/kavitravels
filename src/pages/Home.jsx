@@ -27,7 +27,14 @@ export default function Home() {
         <SiteHeader
           full
           actions={
+<<<<<<< HEAD
             <Button variant="kv-marigold" size="sm" onClick={() => navigate('/booking')}>Book a ride</Button>
+=======
+            <>
+              <Button variant="kv-ghost" size="sm" onClick={() => navigate('/account')}>Log in</Button>
+              <Button variant="kv-marigold" size="sm" onClick={() => navigate('/booking')}>Book a ride</Button>
+            </>
+>>>>>>> 52f45f789734da59c340df872b08657f12c04121
           }
         />
 

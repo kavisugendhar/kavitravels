@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Container, Button, Form } from 'react-bootstrap';
+<<<<<<< HEAD
 import { useNavigate, useLocation, Navigate } from 'react-router-dom';
 import SiteHeader from '../components/SiteHeader.jsx';
 import Field from '../components/Field.jsx';
@@ -65,6 +66,20 @@ export default function Account() {
   };
 
   const onKey = (fn) => (e) => { if (e.key === 'Enter') fn(); };
+=======
+import { useNavigate } from 'react-router-dom';
+import SiteHeader from '../components/SiteHeader.jsx';
+import Field from '../components/Field.jsx';
+
+export default function Account() {
+  const navigate = useNavigate();
+  const [tab, setTab] = useState('login');
+  const [login, setLogin] = useState({ phone: '', pass: '' });
+  const [reg, setReg] = useState({ name: '', phone: '', city: 'Tirunelveli', pass: '' });
+
+  // TODO: backend ready aana inga axios.post('/api/auth/login', login) panunga
+  const goDash = () => navigate('/customer');
+>>>>>>> 52f45f789734da59c340df872b08657f12c04121
 
   return (
     <section className="screen">
@@ -75,6 +90,7 @@ export default function Account() {
           <div className="account-art">
             <div className="road"></div>
             <div className="content">
+<<<<<<< HEAD
               <span className="eyebrow" style={{ color: 'var(--marigold)' }}>
                 {tab === 'register' && isAgent ? 'Agent account' : 'Customer account'}
               </span>
@@ -89,12 +105,18 @@ export default function Account() {
                   <p>Save your details once, then book cars, vans and autos in a couple of taps — and always know where a booking stands.</p>
                 </>
               )}
+=======
+              <span className="eyebrow" style={{ color: 'var(--marigold)' }}>Customer account</span>
+              <h2>One account.<br />Every trip you book.</h2>
+              <p>Save your details once, then book cars, vans and autos in a couple of taps — and always know where a booking stands.</p>
+>>>>>>> 52f45f789734da59c340df872b08657f12c04121
             </div>
             <div className="account-quote">“Booked our Kanyakumari trip in five minutes, advance paid, done.” — S. Meena, Tirunelveli</div>
           </div>
 
           <div className="account-form">
             <div className="tabbar">
+<<<<<<< HEAD
               <button className={tab === 'login' ? 'active' : ''} onClick={() => { setTab('login'); setError(''); }}>Log in</button>
               <button className={tab === 'register' ? 'active' : ''} onClick={() => { setTab('register'); setError(''); }}>Register</button>
             </div>
@@ -104,10 +126,17 @@ export default function Account() {
             )}
             {error && <div className="alert alert-danger py-2" role="alert" style={{ fontSize: 13 }}>{error}</div>}
 
+=======
+              <button className={tab === 'login' ? 'active' : ''} onClick={() => setTab('login')}>Log in</button>
+              <button className={tab === 'register' ? 'active' : ''} onClick={() => setTab('register')}>Register</button>
+            </div>
+
+>>>>>>> 52f45f789734da59c340df872b08657f12c04121
             {tab === 'login' ? (
               <div>
                 <Field id="li-phone" label="Mobile number">
                   <Form.Control id="li-phone" type="tel" placeholder="98xxxxxxxx" value={login.phone}
+<<<<<<< HEAD
                     onChange={(e) => setLogin({ ...login, phone: e.target.value })} onKeyDown={onKey(handleLogin)} />
                 </Field>
                 <Field id="li-pass" label="Password">
@@ -146,6 +175,22 @@ export default function Account() {
                   </div>
                 </div>
 
+=======
+                    onChange={(e) => setLogin({ ...login, phone: e.target.value })} />
+                </Field>
+                <Field id="li-pass" label="Password">
+                  <Form.Control id="li-pass" type="password" placeholder="••••••••" value={login.pass}
+                    onChange={(e) => setLogin({ ...login, pass: e.target.value })} />
+                </Field>
+                <Button variant="kv-primary" className="w-100" onClick={goDash}>Log in</Button>
+                <p className="form-note">
+                  New to KAVI Travels?{' '}
+                  <a href="#" className="link-accent" onClick={(e) => { e.preventDefault(); setTab('register'); }}>Create an account</a>
+                </p>
+              </div>
+            ) : (
+              <div>
+>>>>>>> 52f45f789734da59c340df872b08657f12c04121
                 <Field id="re-name" label="Full name">
                   <Form.Control id="re-name" type="text" placeholder="Your name" value={reg.name}
                     onChange={(e) => setReg({ ...reg, name: e.target.value })} />
@@ -162,6 +207,7 @@ export default function Account() {
                 </div>
                 <Field id="re-pass" label="Create password">
                   <Form.Control id="re-pass" type="password" placeholder="••••••••" value={reg.pass}
+<<<<<<< HEAD
                     onChange={(e) => setReg({ ...reg, pass: e.target.value })} onKeyDown={onKey(handleRegister)} />
                 </Field>
                 <Button variant="kv-primary" className="w-100" onClick={handleRegister}>
@@ -173,6 +219,14 @@ export default function Account() {
                 <p className="form-note">
                   Already registered?{' '}
                   <a href="#" className="link-accent" onClick={(e) => { e.preventDefault(); setTab('login'); setError(''); }}>Log in instead</a>
+=======
+                    onChange={(e) => setReg({ ...reg, pass: e.target.value })} />
+                </Field>
+                <Button variant="kv-primary" className="w-100" onClick={goDash}>Create account</Button>
+                <p className="form-note">
+                  Already registered?{' '}
+                  <a href="#" className="link-accent" onClick={(e) => { e.preventDefault(); setTab('login'); }}>Log in instead</a>
+>>>>>>> 52f45f789734da59c340df872b08657f12c04121
                 </p>
               </div>
             )}

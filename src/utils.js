@@ -1,4 +1,5 @@
 export const fmtINR = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
+<<<<<<< HEAD
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
@@ -35,3 +36,5 @@ export const collected = (b) => {
 
 export const initialsOf = (name) =>
   name.split(' ').filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
+=======
+>>>>>>> 52f45f789734da59c340df872b08657f12c04121

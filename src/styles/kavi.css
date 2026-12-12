@@ -452,6 +452,7 @@ footer.site .wrap{display:flex; justify-content:space-between; font-size:12px; c
   .specs, .vfares{grid-template-columns:repeat(2,1fr);}
   .info-grid{grid-template-columns:1fr;}
 }
+<<<<<<< HEAD
 
 /* ---------- role-based auth / dashboards ---------- */
 .user-chip{font-size:13px; font-weight:600; color:var(--ink); display:flex; align-items:baseline; gap:6px;}
@@ -469,3 +470,5 @@ footer.site .wrap{display:flex; justify-content:space-between; font-size:12px; c
 .demo-box{margin-top:18px; padding:12px; border:1px dashed var(--line); border-radius:10px; font-size:12px; display:flex; flex-direction:column; gap:6px;}
 .demo-box button{background:transparent; border:0; text-align:left; padding:2px 0; font-family:var(--font-mono); font-size:11.5px; color:var(--ink-soft);}
 .demo-box button:hover{color:var(--marigold-deep);}
+=======
+>>>>>>> 52f45f789734da59c340df872b08657f12c04121
